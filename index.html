@@ -428,16 +428,16 @@
         <header class="brutal-box p-6 mb-6 text-center card-enter safe-area-top header-compact" style="animation-delay: 0.1s">
             <div class="inline-block mb-4 icon-float">
                 <div class="w-16 h-16 mx-auto icon-wrapper overflow-hidden" style="box-shadow: 3px 3px 0px #000;">
-                    <img src="./jpg/tx.jpg" alt="头像" class="avatar-img">
+                    <img id="siteAvatar" src="./jpg/tx.jpg" alt="头像" class="avatar-img">
                 </div>
             </div>
-            <h1 class="header-title">小工具·导航</h1>
-            <p class="header-sub">RiLuo-ya</p>
+            <h1 id="siteTitle" class="header-title">小工具·导航</h1>
+            <p id="siteSub" class="header-sub">RiLuo-ya</p>
 
             <div class="mt-6 max-w-lg mx-auto relative">
-                <input type="text" 
-                       id="searchInput" 
-                       placeholder="搜索网站..." 
+                <input type="text"
+                       id="searchInput"
+                       placeholder="搜索网站..."
                        class="search-input"
                        autocomplete="off">
                 <svg class="absolute" style="right: 16px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; pointer-events: none;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -446,375 +446,24 @@
             </div>
         </header>
 
-        <div class="category-row card-enter" style="animation-delay: 0.2s">
-            <button onclick="filterSites('all')" class="brutal-tag px-4 py-2 active-filter active" data-filter="all">
-                全部
-            </button>
-            <button onclick="filterSites('game')" class="brutal-tag px-4 py-2" data-filter="game">
-                音游工具
-            </button>
-            <button onclick="filterSites('dev')" class="brutal-tag px-4 py-2" data-filter="dev">
-                开发资源
-            </button>
-            <button onclick="filterSites('mc')" class="brutal-tag px-4 py-2" data-filter="mc">
-                Minecraft
-            </button>
-            <button onclick="filterSites('tools')" class="brutal-tag px-4 py-2" data-filter="tools">
-                实用工具
-            </button>
+        <div id="categoryRow" class="category-row card-enter" style="animation-delay: 0.2s">
+            <button class="brutal-tag px-4 py-2 active">全部</button>
         </div>
 
         <div class="grid-sites" id="sitesGrid">
-        <!-- 便签 -->
-<div class="site-card card-enter group" data-category="tools" data-name="便签">
-    <div class="flex items-start justify-between mb-3">
-        <div class="flex items-center gap-3">
-            <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                📄
+            <div class="brutal-box p-6 text-center col-span-full" style="grid-column: 1 / -1;">
+                <p class="font-bold">正在加载数据...</p>
             </div>
-            <div class="min-w-0">
-                <h3 class="text-lg font-bold truncate">便签</h3>
-                <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">实用工具</span>
-            </div>
-        </div>
-        <div class="shrink-0 ml-2">
-            <span class="status-dot"></span>
-        </div>
-    </div>
-    <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-        一个在线便签小工具，打开就能写，写完点「分享」就能生成链接发给别人，对方打开就是一模一样的内容
-支持换字体、换颜色、插图片、切深色模式，还能导出成图片。纯网页，不用注册，数据都存在本地
-    </p>
-    <div class="space-y-2">
-                    <a href="https://riluo-ya.github.io/memo-paper/" target="_blank" rel="noopener noreferrer" class="link-btn">
-                        <span class="truncate mr-2">点击前往</span>
-                        <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
-    </div>
-</div>
-        <!-- OC设定书 -->
-<div class="site-card card-enter group" data-category="tools" data-name="OC 设定 oc" style="animation-delay: 0.25s">
-    <div class="flex items-start justify-between mb-3">
-        <div class="flex items-center gap-3">
-            <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                📚
-            </div>
-            <div class="min-w-0">
-                <h3 class="text-lg font-bold truncate">OC设定书</h3>
-                <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">实用工具</span>
-            </div>
-        </div>
-        <div class="shrink-0 ml-2">
-            <span class="status-dot"></span>
-        </div>
-    </div>
-    <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-        来完善一下你的oc
-    </p>
-    <div class="space-y-2">
-        <a href="./ocset" target="_blank" rel="noopener noreferrer" class="link-btn">
-            <span class="truncate mr-2">点击访问</span>
-            <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-            </svg>
-        </a>
-    </div>
-</div>
-        <!-- Epic喜加一 -->
-<div class="site-card card-enter group" data-category="tools" data-name="epic 喜加一" style="animation-delay: 0.3s">
-    <div class="flex items-start justify-between mb-3">
-        <div class="flex items-center gap-3">
-            <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                🎮️
-            </div>
-            <div class="min-w-0">
-                <h3 class="text-lg font-bold truncate">Epic喜加一</h3>
-                <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">实用工具</span>
-            </div>
-        </div>
-        <div class="shrink-0 ml-2">
-            <span class="status-dot"></span>
-        </div>
-    </div>
-    <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-        显示本周 Epic 免费游戏，卡片展示封面、限免状态、原价划线对比、免费时段，点击卡片或按钮可跳转领取，按 R 键刷新数据。
-    </p>
-    <div class="space-y-2">
-        <a href="./epic" target="_blank" rel="noopener noreferrer" class="link-btn">
-            <span class="truncate mr-2">喜加一</span>
-            <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-            </svg>
-        </a>
-    </div>
-</div>
-        <!-- 宝贝回家 -->
-<div class="site-card card-enter group" data-category="tools" data-name="宝贝 回家 宝贝回家" style="animation-delay: 0.4s">
-    <div class="flex items-start justify-between mb-3">
-        <div class="flex items-center gap-3">
-            <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                👶
-            </div>
-            <div class="min-w-0">
-                <h3 class="text-lg font-bold truncate">宝贝回家</h3>
-                <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">实用工具</span>
-            </div>
-        </div>
-        <div class="shrink-0 ml-2">
-            <span class="status-dot"></span>
-        </div>
-    </div>
-    <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-        宝贝回家
-    </p>
-    <div class="space-y-2">
-        <a href="./babygome" target="_blank" rel="noopener noreferrer" class="link-btn">
-            <span class="truncate mr-2">宝贝回家</span>
-            <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-            </svg>
-        </a>
-    </div>
-</div>
-            <!-- 心理测试 -->
-<div class="site-card card-enter group" data-category="tools" data-name="心理 测试 心理测试" style="animation-delay: 0.45s">
-    <div class="flex items-start justify-between mb-3">
-        <div class="flex items-center gap-3">
-            <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                ❤️
-            </div>
-            <div class="min-w-0">
-                <h3 class="text-lg font-bold truncate">心理测试</h3>
-                <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">实用工具</span>
-            </div>
-        </div>
-        <div class="shrink-0 ml-2">
-            <span class="status-dot"></span>
-        </div>
-    </div>
-    <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-        基于国际权威量表（SCL-90、SDS），提供精准、私密的心理健康评估。所有测试本地完成，数据不留存，2分钟获取专业分析报告
-    </p>
-    <div class="space-y-2">
-        <a href="./mindscale" target="_blank" rel="noopener noreferrer" class="link-btn">
-            <span class="truncate mr-2">打开工具</span>
-            <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-            </svg>
-        </a>
-    </div>
-</div>
-            <!-- Phigros查分 -->
-            <div class="site-card card-enter group" data-category="game" data-name="phigros phib19 lilith 查分" style="animation-delay: 0.55s">
-                <div class="flex items-start justify-between mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                            🎵
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-lg font-bold truncate">Phigros 查分器</h3>
-                            <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">音游工具</span>
-                        </div>
-                    </div>
-                    <div class="shrink-0 ml-2">
-                        <span class="status-dot"></span>
-                    </div>
-                </div>
-                <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-                    Phigros 成绩查询与 RKS 数据分析工具，支持 Best N 成绩卡生成、单曲查询、RKS 列表等功能。
-                </p>
-                <div class="space-y-2">
-                    <a href="http://www.phib19.top/" target="_blank" rel="noopener noreferrer" onclick="handleClick(event, this)" class="link-btn">
-                        <span class="truncate mr-2">Phib19 查分站</span>
-                        <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
-                    <a href="https://lilith.xtower.site/" target="_blank" rel="noopener noreferrer" onclick="handleClick(event, this)" class="link-btn">
-                        <span class="truncate mr-2">Lilith 空间站</span>
-                        <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Milthm查分 -->
-            <div class="site-card card-enter group" data-category="game" data-name="milthm mhtl nya reality 查分" style="animation-delay: 0.6s">
-                <div class="flex items-start justify-between mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                            🌸
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-lg font-bold truncate">Milthm 查分器</h3>
-                            <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">音游工具</span>
-                        </div>
-                    </div>
-                    <div class="shrink-0 ml-2">
-                        <span class="status-dot"></span>
-                    </div>
-                </div>
-                <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-                    Nya Profiler 支持下载 Milthm 存档并查询 Reality，具备任务机制、结果保存、一键生成图片等功能。
-                </p>
-                <a href="https://nya.mhtl.im/" target="_blank" rel="noopener noreferrer" onclick="handleClick(event, this)" class="link-btn">
-                    <span class="truncate mr-2">访问 Nya Profiler</span>
-                    <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                </a>
-            </div>
-
-            <!-- 免费API -->
-            <div class="site-card card-enter group" data-category="dev" data-name="api aa1 免费接口 开发" style="animation-delay: 0.65s">
-                <div class="flex items-start justify-between mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                            🔌
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-lg font-bold truncate">免费 API 平台</h3>
-                            <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">开发资源</span>
-                        </div>
-                    </div>
-                    <div class="shrink-0 ml-2">
-                        <span class="status-dot"></span>
-                    </div>
-                </div>
-                <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-                    明心工业旗下运营，收录 3067+ 个接口，提供 DNS 解析、图床、短链生成、SEO 检测等开发工具。
-                </p>
-                <a href="https://api.aa1.cn/" target="_blank" rel="noopener noreferrer" onclick="handleClick(event, this)" class="link-btn">
-                    <span class="truncate mr-2">访问 API 平台</span>
-                    <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                    </svg>
-                </a>
-            </div>
-
-            <!-- MC版本库 -->
-            <div class="site-card card-enter group" data-category="mc" data-name="minecraft mc 版本库 下载" style="animation-delay: 0.7s">
-                <div class="flex items-start justify-between mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                            ⛏️
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-lg font-bold truncate">MC 版本库</h3>
-                            <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">Minecraft</span>
-                        </div>
-                    </div>
-                    <div class="shrink-0 ml-2">
-                        <span class="status-dot"></span>
-                    </div>
-                </div>
-                <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-                    我的世界国际版下载平台，提供 Android 安装包、3D 皮肤预览、WebSocket 服务器、API 接口等服务。
-                </p>
-                <div class="grid grid-cols-2 gap-2">
-                    <a href="https://bbk.endyun.ltd/" target="_blank" rel="noopener noreferrer" onclick="handleClick(event, this)" class="link-btn" style="justify-content: center;">
-                        <span class="font-medium truncate">主站</span>
-                    </a>
-                    <a href="https://skin.endyun.ltd/" target="_blank" rel="noopener noreferrer" onclick="handleClick(event, this)" class="link-btn" style="justify-content: center;">
-                        <span class="font-medium truncate">皮肤预览</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- QRepository - 文件隐藏工具 -->
-            <div class="site-card card-enter group" data-category="tools" data-name="qrepository 文件隐藏 图片 隐私" style="animation-delay: 0.75s">
-                <div class="flex items-start justify-between mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                            📁
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-lg font-bold truncate">QRepository</h3>
-                            <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">实用工具</span>
-                        </div>
-                    </div>
-                    <div class="shrink-0 ml-2">
-                        <span class="status-dot"></span>
-                    </div>
-                </div>
-                <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-                    将文件写入图片隐藏起来，保护隐私数据，实现文件与图片的完美融合。
-                </p>
-                <a href="./QRepository/" onclick="handleClick(event, this)" class="link-btn">
-                    <span class="truncate mr-2">打开工具</span>
-                    <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                    </svg>
-                </a>
-            </div>
-
-            <!-- 压缩包伪装图片 -->
-            <div class="site-card card-enter group" data-category="tools" data-name="zipmask 压缩包 伪装 图片 隐藏" style="animation-delay: 0.8s">
-                <div class="flex items-start justify-between mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                            🎭
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-lg font-bold truncate">压缩包伪装图片</h3>
-                            <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">实用工具</span>
-                        </div>
-                    </div>
-                    <div class="shrink-0 ml-2">
-                        <span class="status-dot"></span>
-                    </div>
-                </div>
-                <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-                    将压缩包伪装成普通图片，隐藏真实内容，让文件看起来就像一张普通的图片。
-                </p>
-                <a href="./zipmask/" onclick="handleClick(event, this)" class="link-btn">
-                    <span class="truncate mr-2">打开工具</span>
-                    <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                    </svg>
-                </a>
-            </div>
-
-            <!-- 尤克里里调音器 -->
-            <div class="site-card card-enter group" data-category="tools" data-name="ukulele tuner 尤克里里 调音器 音乐" style="animation-delay: 0.85s">
-                <div class="flex items-start justify-between mb-3">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
-                            🎸
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-lg font-bold truncate">尤克里里调音器</h3>
-                            <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">实用工具</span>
-                        </div>
-                    </div>
-                    <div class="shrink-0 ml-2">
-                        <span class="status-dot"></span>
-                    </div>
-                </div>
-                <p class="mb-4 text-xs leading-relaxed line-clamp-2">
-                    专业的尤克里里调音工具，精准校准音准，帮助您快速调整乐器音高。
-                </p>
-                <a href="./UkuleleProTuner/" onclick="handleClick(event, this)" class="link-btn">
-                    <span class="truncate mr-2">打开工具</span>
-                    <svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                    </svg>
-                </a>
-            </div>
-
         </div>
 
         <footer class="mt-8 text-center card-enter safe-area-bottom pb-4" style="animation-delay: 1.0s">
-            <a href="https://github.com/riluo-ya" target="_blank" rel="noopener noreferrer" onclick="handleClick(event, this)" class="brutal-btn github-link px-6 py-3 group">
+            <a id="githubBtn" href="https://github.com/riluo-ya" target="_blank" rel="noopener noreferrer" onclick="handleClick(event, this)" class="brutal-btn github-link px-6 py-3 group">
                 <svg class="github-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
                 </svg>
                 <div class="text-left">
-                    <p class="font-bold text-sm">@riluo-ya</p>
-                    <p class="text-xs" style="color: #666;">访问我的 GitHub 主页</p>
+                    <p id="githubName" class="font-bold text-sm">@riluo-ya</p>
+                    <p id="githubDesc" class="text-xs" style="color: #666;">访问我的 GitHub 主页</p>
                 </div>
             </a>
         </footer>
@@ -824,24 +473,121 @@
     </div>
 
     <script>
+        const DATA_URL = './data.json';
+        let DATA = { meta: {}, categories: [], sites: [] };
+        let siteCards = [];
+
         const searchInput = document.getElementById('searchInput');
-        const siteCards = document.querySelectorAll('.site-card');
         let searchTimeout;
+
+        const ICON_SVG = {
+            external: '<svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>',
+            bolt: '<svg class="shrink-0" style="width: 16px; height: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>'
+        };
+
+        function escapeHtml(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function renderHeader() {
+            const m = DATA.meta || {};
+            if (m.title) { document.title = m.title; document.getElementById('siteTitle').textContent = m.title; }
+            if (m.subtitle) document.getElementById('siteSub').textContent = m.subtitle;
+            if (m.avatar) document.getElementById('siteAvatar').src = m.avatar;
+            if (m.searchPlaceholder) searchInput.placeholder = m.searchPlaceholder;
+            if (m.themeColor) {
+                const tag = document.querySelector('meta[name="theme-color"]');
+                if (tag) tag.setAttribute('content', m.themeColor);
+            }
+            const g = m.github || {};
+            if (g.url) document.getElementById('githubBtn').href = g.url;
+            if (g.name) document.getElementById('githubName').textContent = g.name;
+            if (g.desc) document.getElementById('githubDesc').textContent = g.desc;
+        }
+
+        function renderCategories() {
+            const el = document.getElementById('categoryRow');
+            el.innerHTML = (DATA.categories || []).map((c, i) =>
+                `<button onclick="filterSites('${escapeHtml(c.id)}')" class="brutal-tag px-4 py-2${i === 0 ? ' active' : ''}" data-filter="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+            ).join('');
+        }
+
+        function linkHtml(link, isGrid) {
+            const target = link.blank ? ' target="_blank" rel="noopener noreferrer"' : '';
+            const svg = ICON_SVG[link.icon] || '';
+            const style = isGrid ? ' style="justify-content: center;"' : '';
+            const textCls = isGrid ? 'font-medium truncate' : 'truncate mr-2';
+            return `<a href="${escapeHtml(link.url)}"${target} onclick="handleClick(event, this)" class="link-btn"${style}>
+                        <span class="${textCls}">${escapeHtml(link.text)}</span>
+                        ${svg}
+                    </a>`;
+        }
+
+        function renderCard(site, index) {
+            const cat = (DATA.categories || []).find(c => c.id === site.category);
+            const label = cat ? cat.label : '其他';
+            const isGrid = site.linkLayout === 'grid';
+            const linksHtml = (site.links || []).map(l => linkHtml(l, isGrid)).join('');
+            const linksWrap = isGrid
+                ? `<div class="grid grid-cols-2 gap-2">${linksHtml}</div>`
+                : `<div class="space-y-2">${linksHtml}</div>`;
+            const delay = (0.1 + index * 0.05).toFixed(2);
+            return `<div class="site-card card-enter group" data-category="${escapeHtml(site.category)}" data-name="${escapeHtml(site.name || '')}" style="animation-delay: ${delay}s">
+    <div class="flex items-start justify-between mb-3">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
+                ${escapeHtml(site.icon || '✨')}
+            </div>
+            <div class="min-w-0">
+                <h3 class="text-lg font-bold truncate">${escapeHtml(site.title)}</h3>
+                <span class="brutal-tag px-2 py-0-5 mt-1 inline-block" style="font-size: 10px; padding: 2px 8px;">${escapeHtml(label)}</span>
+            </div>
+        </div>
+        <div class="shrink-0 ml-2">
+            <span class="status-dot"></span>
+        </div>
+    </div>
+    <p class="mb-4 text-xs leading-relaxed line-clamp-2">${escapeHtml(site.desc || '')}</p>
+    ${linksWrap}
+</div>`;
+        }
+
+        function renderSites() {
+            const grid = document.getElementById('sitesGrid');
+            grid.innerHTML = (DATA.sites || []).map(renderCard).join('');
+            siteCards = document.querySelectorAll('.site-card');
+        }
+
+        async function loadData() {
+            const grid = document.getElementById('sitesGrid');
+            try {
+                const resp = await fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' });
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                DATA = await resp.json();
+                if (!DATA || !Array.isArray(DATA.sites)) throw new Error('数据格式错误');
+                renderHeader();
+                renderCategories();
+                renderSites();
+                filterSites('all');
+            } catch (err) {
+                console.error(err);
+                grid.innerHTML = `<div class="brutal-box p-6 text-center col-span-full" style="grid-column: 1 / -1;">
+                    <p class="font-bold mb-2">数据加载失败</p>
+                    <p class="text-xs text-gray-500 mb-2">${escapeHtml(err.message)}</p>
+                    <p class="text-xs text-gray-500 leading-relaxed">请通过 GitHub Pages 或本地 HTTP 服务器访问本页面（直接双击打开 HTML 文件时，浏览器会阻止读取 data.json）。</p>
+                </div>`;
+            }
+        }
 
         searchInput.addEventListener('input', (e) => {
             clearTimeout(searchTimeout);
             searchTimeout = setTimeout(() => {
                 const searchTerm = e.target.value.toLowerCase().trim();
-
                 siteCards.forEach(card => {
-                    const searchData = card.getAttribute('data-name');
-                    const title = card.querySelector('h3').textContent.toLowerCase();
-                    const desc = card.querySelector('p').textContent.toLowerCase();
-
-                    const isMatch = searchData.includes(searchTerm) || 
-                                   title.includes(searchTerm) || 
-                                   desc.includes(searchTerm);
-
+                    const searchData = card.getAttribute('data-name') || '';
+                    const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
+                    const desc = (card.querySelector('p')?.textContent || '').toLowerCase();
+                    const isMatch = searchData.includes(searchTerm) || title.includes(searchTerm) || desc.includes(searchTerm);
                     if (isMatch) {
                         card.style.display = 'block';
                         requestAnimationFrame(() => {
@@ -851,9 +597,7 @@
                     } else {
                         card.style.opacity = '0';
                         card.style.transform = 'translateY(10px)';
-                        setTimeout(() => {
-                            if (card.style.opacity === '0') card.style.display = 'none';
-                        }, 300);
+                        setTimeout(() => { if (card.style.opacity === '0') card.style.display = 'none'; }, 300);
                     }
                 });
             }, 150);
@@ -861,41 +605,28 @@
 
         function filterSites(category) {
             document.querySelectorAll('[data-filter]').forEach(btn => {
-                const isActive = btn.getAttribute('data-filter') === category;
-                if (isActive) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
+                if (btn.getAttribute('data-filter') === category) btn.classList.add('active');
+                else btn.classList.remove('active');
             });
-
             let visibleCount = 0;
             siteCards.forEach((card) => {
                 const cardCategory = card.getAttribute('data-category');
                 const shouldShow = category === 'all' || cardCategory === category;
-
                 if (shouldShow) {
                     card.style.display = 'block';
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0)';
-                    }, visibleCount * 80);
+                    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, visibleCount * 80);
                     visibleCount++;
                 } else {
                     card.style.opacity = '0';
                     card.style.transform = 'translateY(10px)';
-                    setTimeout(() => {
-                        card.style.display = 'none';
-                    }, 300);
+                    setTimeout(() => { card.style.display = 'none'; }, 300);
                 }
             });
         }
 
         function handleClick(event, element) {
             createRipple(event, element);
-            if (window.navigator && window.navigator.vibrate) {
-                window.navigator.vibrate(10);
-            }
+            if (window.navigator && window.navigator.vibrate) window.navigator.vibrate(10);
         }
 
         function createRipple(event, element) {
@@ -904,10 +635,8 @@
             const size = Math.max(rect.width, rect.height);
             const x = event.clientX - rect.left - size / 2;
             const y = event.clientY - rect.top - size / 2;
-
             ripple.style.cssText = `width: ${size}px; height: ${size}px; left: ${x}px; top: ${y}px;`;
             ripple.classList.add('ripple');
-
             element.appendChild(ripple);
             setTimeout(() => ripple.remove(), 500);
         }
@@ -928,26 +657,22 @@
         let lastTouchEnd = 0;
         document.addEventListener('touchend', (e) => {
             const now = Date.now();
-            if (now - lastTouchEnd <= 300) {
-                e.preventDefault();
-            }
+            if (now - lastTouchEnd <= 300) e.preventDefault();
             lastTouchEnd = now;
         }, { passive: false });
 
         window.addEventListener('DOMContentLoaded', () => {
-            filterSites('all');
             const setVH = () => {
                 const vh = window.innerHeight * 0.01;
                 document.documentElement.style.setProperty('--vh', `${vh}px`);
             };
             setVH();
             window.addEventListener('resize', setVH);
+            loadData();
         });
 
         document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') {
-                document.body.style.opacity = '1';
-            }
+            if (document.visibilityState === 'visible') document.body.style.opacity = '1';
         });
     </script>
 </body>

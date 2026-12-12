@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "小工具·导航",
+    "subtitle": "RiLuo-ya",
+    "avatar": "./jpg/tx.jpg",
+    "searchPlaceholder": "搜索网站...",
+    "themeColor": "#f0f0f0",
+    "github": {
+      "url": "https://github.com/riluo-ya",
+      "name": "@riluo-ya",
+      "desc": "访问我的 GitHub 主页"
+    }
+  },
+  "categories": [
+    { "id": "all", "label": "全部" },
+    { "id": "game", "label": "音游工具" },
+    { "id": "dev", "label": "开发资源" },
+    { "id": "mc", "label": "Minecraft" },
+    { "id": "tools", "label": "实用工具" }
+  ],
+  "sites": [
+    {
+      "name": "便签",
+      "title": "便签",
+      "category": "tools",
+      "icon": "📄",
+      "desc": "一个在线便签小工具，打开就能写，写完点「分享」就能生成链接发给别人，对方打开就是一模一样的内容\n支持换字体、换颜色、插图片、切深色模式，还能导出成图片。纯网页，不用注册，数据都存在本地",
+      "linkLayout": "stack",
+      "links": [
+        { "text": "点击前往", "url": "https://riluo-ya.github.io/memo-paper/", "icon": "external", "blank": true }
+      ]
+    },
+    {
+      "name": "心理 测试 心理测试",
+      "title": "心理测试",
+      "category": "tools",
+      "icon": "❤️",
+      "desc": "基于国际权威量表（SCL-90、SDS），提供精准、私密的心理健康评估。所有测试本地完成，数据不留存，2分钟获取专业分析报告",
+      "linkLayout": "stack",
+      "links": [
+        { "text": "打开工具", "url": "./mindscale", "icon": "external", "blank": true }
+      ]
+    },
+    {
+      "name": "phigros phib19 lilith 查分",
+      "title": "Phigros 查分器",
+      "category": "game",
+      "icon": "🎵",
+      "desc": "Phigros 成绩查询与 RKS 数据分析工具，支持 Best N 成绩卡生成、单曲查询、RKS 列表等功能。",
+      "linkLayout": "stack",
+      "links": [
+        { "text": "Phib19 查分站", "url": "http://www.phib19.top/", "icon": "external", "blank": true },
+        { "text": "Lilith 空间站", "url": "https://lilith.xtower.site/", "icon": "external", "blank": true }
+      ]
+    },
+    {
+      "name": "milthm mhtl nya reality 查分",
+      "title": "Milthm 查分器",
+      "category": "game",
+      "icon": "🌸",
+      "desc": "Nya Profiler 支持下载 Milthm 存档并查询 Reality，具备任务机制、结果保存、一键生成图片等功能。",
+      "linkLayout": "stack",
+      "links": [
+        { "text": "访问 Nya Profiler", "url": "https://nya.mhtl.im/", "icon": "external", "blank": true }
+      ]
+    },
+    {
+      "name": "api aa1 免费接口 开发",
+      "title": "免费 API 平台",
+      "category": "dev",
+      "icon": "🔌",
+      "desc": "明心工业旗下运营，收录 3067+ 个接口，提供 DNS 解析、图床、短链生成、SEO 检测等开发工具。",
+      "linkLayout": "stack",
+      "links": [
+        { "text": "访问 API 平台", "url": "https://api.aa1.cn/", "icon": "external", "blank": true }
+      ]
+    },
+    {
+      "name": "minecraft mc 版本库 下载",
+      "title": "MC 版本库",
+      "category": "mc",
+      "icon": "⛏️",
+      "desc": "我的世界国际版下载平台，提供 Android 安装包、3D 皮肤预览、WebSocket 服务器、API 接口等服务。",
+      "linkLayout": "grid",
+      "links": [
+        { "text": "主站", "url": "https://bbk.endyun.ltd/", "icon": "none", "blank": true },
+        { "text": "皮肤预览", "url": "https://skin.endyun.ltd/", "icon": "none", "blank": true }
+      ]
+    },
+    {
+      "name": "qrepository 文件隐藏 图片 隐私",
+      "title": "QRepository",
+      "category": "tools",
+      "icon": "📁",
+      "desc": "将文件写入图片隐藏起来，保护隐私数据，实现文件与图片的完美融合。",
+      "linkLayout": "stack",
+      "links": [
+        { "text": "打开工具", "url": "./QRepository/", "icon": "bolt", "blank": false }
+      ]
+    },
+    {
+      "name": "zipmask 压缩包 伪装 图片 隐藏",
+      "title": "压缩包伪装图片",
+      "category": "tools",
+      "icon": "🎭",
+      "desc": "将压缩包伪装成普通图片，隐藏真实内容，让文件看起来就像一张普通的图片。",
+      "linkLayout": "stack",
+      "links": [
+        { "text": "打开工具", "url": "./zipmask/", "icon": "bolt", "blank": false }
+      ]
+    },
+    {
+      "name": "ukulele tuner 尤克里里 调音器 音乐",
+      "title": "尤克里里调音器",
+      "category": "tools",
+      "icon": "🎸",
+      "desc": "专业的尤克里里调音工具，精准校准音准，帮助您快速调整乐器音高。",
+      "linkLayout": "stack",
+      "links": [
+        { "text": "打开工具", "url": "./UkuleleProTuner/", "icon": "bolt", "blank": false }
+      ]
+    }
+  ]
+}

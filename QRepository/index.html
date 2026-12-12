@@ -465,7 +465,7 @@
         <div class="form-group">
             <label for="qrLinkSelect">嵌入二维码链接：</label>
             <select id="qrLinkSelect" class="glass-effect">
-                <option value="https://riluo-ya.github.io/tool/QRepository/">Github 页面</option>
+                <option value="current">当前页</option>
                 <option value="custom">自定义</option>
             </select>
             <input type="text" id="customLinkInput" placeholder="请输入自定义链接" class="glass-effect" style="display:none; margin-top:0.5rem;" />
@@ -947,12 +947,18 @@
                 canvas.width = qrSize;
                 canvas.height = qrSize;
 
-                // 获取用户选择的链接，如果选择自定义则使用自定义输入框的值
+                // 获取用户选择的链接：
+                // - 当前页：使用用户此刻访问本页面时的完整地址
+                // - 自定义：使用输入框中的地址（为空则回退到当前页）
                 const selectedURL = (() => {
                     const select = document.getElementById("qrLinkSelect");
+                    const currentPageUrl = window.location.href;
                     if (select.value === "custom") {
                         const customInput = document.getElementById("customLinkInput");
-                        return customInput.value.trim() || "https://riluo-ya.github.io/tool/QRepository/";
+                        return customInput.value.trim() || currentPageUrl;
+                    }
+                    if (select.value === "current") {
+                        return currentPageUrl;
                     }
                     return select.value;
                 })();
