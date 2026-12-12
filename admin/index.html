@@ -609,7 +609,24 @@
                 </div>
                 <div class="flex gap-2 flex-wrap">
                     <button onclick="loadData()" id="reloadBtn" class="brutal-btn px-4 py-2 text-sm font-medium">↻ 重新加载</button>
+                    <button onclick="copyJson()" class="brutal-btn px-4 py-2 text-sm font-medium" style="background:#0ff;">⧉ 一键复制 JSON</button>
                     <button onclick="downloadJson()" class="brutal-btn px-4 py-2 text-sm font-medium" style="background:#ffff00;">⬇ 导出 data.json</button>
+                </div>
+            </div>
+
+            <!-- 保存流程提示（醒目） -->
+            <div class="brutal-box-dark p-4 mb-6 card-enter" style="animation-delay: 0.05s; border-color:#000;">
+                <div class="flex items-start gap-3">
+                    <div class="shrink-0" style="font-size: 22px; line-height: 1;">⚠️</div>
+                    <div>
+                        <p class="font-bold mb-1">修改后的数据不会自动保存到项目</p>
+                        <p class="text-sm leading-relaxed" style="color:#ddd;">
+                            这里的增删改只是页面内的临时预览。要真正生效，请在完成后执行最后一步：<br>
+                            ① 点击上方 <strong style="color:#0ff;">「一键复制 JSON」</strong> 或 <strong style="color:#ff0;">「导出 data.json」</strong>；<br>
+                            ② 用它<strong>替换项目根目录里的 data.json</strong>（复制则粘贴覆盖，导出则上传文件）；<br>
+                            ③ 提交到仓库并等待部署。在此之前，线上站点不会有任何变化。
+                        </p>
+                    </div>
                 </div>
             </div>
 
@@ -731,10 +748,6 @@
                     <div>
                         <label class="block text-sm font-bold text-gray-600 mb-2">图标（Emoji）</label>
                         <input type="text" id="seIcon" class="brutal-input" placeholder="例如：🎵 📁">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-bold text-gray-600 mb-2">搜索关键词（空格分隔）</label>
-                        <input type="text" id="seName" class="brutal-input" placeholder="用于搜索匹配">
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-gray-600 mb-2">分类</label>
@@ -924,11 +937,10 @@
 
         function openSiteEditor(index) {
             editingIndex = index;
-            const s = index >= 0 ? DATA.sites[index] : { title: '', icon: '✨', name: '', category: DATA.categories[0]?.id || '', linkLayout: 'stack', desc: '', links: [{ text: '', url: '', icon: 'external', blank: true }] };
+            const s = index >= 0 ? DATA.sites[index] : { title: '', icon: '✨', category: DATA.categories[0]?.id || '', linkLayout: 'stack', desc: '', links: [{ text: '', url: '', icon: 'external', blank: true }] };
             document.getElementById('modalTitle').textContent = index >= 0 ? '编辑站点' : '添加站点';
             document.getElementById('seTitle').value = s.title || '';
             document.getElementById('seIcon').value = s.icon || '';
-            document.getElementById('seName').value = s.name || '';
             document.getElementById('seDesc').value = s.desc || '';
             document.getElementById('seLayout').value = s.linkLayout || 'stack';
             document.getElementById('seCategory').innerHTML = DATA.categories
@@ -991,7 +1003,6 @@
             const site = {
                 title,
                 icon: document.getElementById('seIcon').value.trim() || '✨',
-                name: document.getElementById('seName').value.trim() || title,
                 category: document.getElementById('seCategory').value,
                 desc: document.getElementById('seDesc').value.trim(),
                 linkLayout: document.getElementById('seLayout').value,
@@ -1117,15 +1128,27 @@
         }
 
         /* ---------- 导出 / 复制 ---------- */
-        function downloadJson() {
-            // 先同步可能正在编辑的 JSON 源码
+        // 取得当前最新 JSON 文本（优先采用 JSON 源码标签页里可能正在编辑的内容）
+        function currentJsonText() {
             try {
                 const obj = JSON.parse(document.getElementById('jsonSource').value);
                 DATA = obj;
             } catch (e) {
-                if (!confirm('JSON 源码存在语法错误，将使用当前编辑器状态导出。继续？')) return;
+                if (!confirm('JSON 源码存在语法错误，将使用当前编辑器状态处理。继续？')) return null;
             }
-            const text = JSON.stringify(DATA, null, 2);
+            return JSON.stringify(DATA, null, 2);
+        }
+
+        function markSaved(msg) {
+            isDirty = false;
+            updateDirty();
+            document.getElementById('loadStatus').textContent = msg;
+            if (navigator.vibrate) navigator.vibrate([30, 30, 30]);
+        }
+
+        function downloadJson() {
+            const text = currentJsonText();
+            if (text === null) return;
             const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1135,10 +1158,35 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            isDirty = false;
-            updateDirty();
-            document.getElementById('loadStatus').textContent = '已导出 data.json（请替换仓库中的同名文件并提交）';
-            if (navigator.vibrate) navigator.vibrate([30, 30, 30]);
+            markSaved('已导出 data.json（请用它替换仓库中的同名文件并提交后才会上线）');
+        }
+
+        function copyJson() {
+            const text = currentJsonText();
+            if (text === null) return;
+            const done = () => markSaved('已复制 JSON 到剪贴板（请粘贴覆盖仓库中的 data.json 并提交后才会上线）');
+            const fallback = () => {
+                // 降级方案：用隐藏 textarea + execCommand 复制
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+                document.body.removeChild(ta);
+                if (ok) done();
+                else {
+                    // 最后兜底：弹窗让用户手动复制
+                    window.prompt('自动复制失败，请手动全选复制下面的 JSON：', text);
+                }
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(done).catch(fallback);
+            } else {
+                fallback();
+            }
         }
 
         /* ---------- 标签页 / 退出 ---------- */

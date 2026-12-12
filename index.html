@@ -532,7 +532,7 @@
                 ? `<div class="grid grid-cols-2 gap-2">${linksHtml}</div>`
                 : `<div class="space-y-2">${linksHtml}</div>`;
             const delay = (0.1 + index * 0.05).toFixed(2);
-            return `<div class="site-card card-enter group" data-category="${escapeHtml(site.category)}" data-name="${escapeHtml(site.name || '')}" style="animation-delay: ${delay}s">
+            return `<div class="site-card card-enter group" data-category="${escapeHtml(site.category)}" style="animation-delay: ${delay}s">
     <div class="flex items-start justify-between mb-3">
         <div class="flex items-center gap-3">
             <div class="w-12 h-12 icon-wrapper text-xl" style="box-shadow: 2px 2px 0px #000;">
@@ -584,10 +584,8 @@
             searchTimeout = setTimeout(() => {
                 const searchTerm = e.target.value.toLowerCase().trim();
                 siteCards.forEach(card => {
-                    const searchData = card.getAttribute('data-name') || '';
                     const title = (card.querySelector('h3')?.textContent || '').toLowerCase();
-                    const desc = (card.querySelector('p')?.textContent || '').toLowerCase();
-                    const isMatch = searchData.includes(searchTerm) || title.includes(searchTerm) || desc.includes(searchTerm);
+                    const isMatch = title.includes(searchTerm);
                     if (isMatch) {
                         card.style.display = 'block';
                         requestAnimationFrame(() => {
@@ -669,6 +667,13 @@
             setVH();
             window.addEventListener('resize', setVH);
             loadData();
+            // 支持从 404 页面跳转过来时自动聚焦搜索框
+            if (new URLSearchParams(window.location.search).get('focus_search') === '1') {
+                setTimeout(() => {
+                    searchInput.focus();
+                    searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 400);
+            }
         });
 
         document.addEventListener('visibilitychange', () => {
